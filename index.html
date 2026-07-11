@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Pop | More Khunda - Premium Fast Food Experience</title>
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="Indulge in the finest pizzas, crispy burgers, pastas, wraps, and drinks at Pizza Pop More Khunda. Premium taste, luxury vibe, and fast delivery in Nankana Sahib, Punjab.">
+    <meta name="keywords" content="Pizza Pop, Pizza Pop More Khunda, More Khunda, Pizza Nankana Sahib, Best Pizza More Khunda, Zinger Burger More Khunda">
+    <link rel="icon" type="image/png" href="assets/pizza.jpg">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Leaflet.js for Interactive Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="marquee">
+            <span>🔥 FREE HOME DELIVERY on orders of Rs. 500 or more in More Khunda!</span>
+            <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+            <span>📞 Call Us: 0300-4567890 / 0311-1234567 / 0308-5751000 / 0317-4543571</span>
+            <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+            <span>🕒 Open Daily: 12:00 PM to 12:00 AM (Dine-in, Takeaway & Home Delivery)</span>
+        </div>
+    </div>
+
+    <!-- Header / Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <div class="logo-icon">
+                    <span class="logo-p font-outfit">P</span>
+                    <span class="logo-p font-outfit red-dot">P</span>
+                </div>
+                <div class="logo-text">
+                    <span class="brand-title font-outfit">PIZZA <span class="accent-red">POP</span></span>
+                    <span class="brand-subtitle">MORE KHUNDA</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu Links -->
+            <nav class="nav-links">
+                <a href="#home" class="nav-link active" id="nav-home">Home</a>
+                <a href="#menu" class="nav-link" id="nav-menu">Menu</a>
+                <a href="#deals" class="nav-link" id="nav-deals">Deals</a>
+                <a href="#about" class="nav-link" id="nav-about">About</a>
+                <a href="#contact" class="nav-link" id="nav-contact">Contact</a>
+            </nav>
+
+            <!-- Navigation Controls -->
+            <div class="nav-controls">
+                <div class="search-box">
+                    <input type="text" id="menu-search-input" placeholder="Search menu...">
+                    <button class="search-btn" aria-label="Search Menu">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                
+                <button class="cart-toggle-btn" id="cart-toggle" aria-label="Open Cart">
+                    <i class="fas fa-shopping-basket"></i>
+                    <span class="cart-badge" id="cart-count">0</span>
+                </button>
+
+                <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle Navigation">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Menu -->
+    <div class="mobile-drawer" id="mobile-drawer">
+        <div class="drawer-header">
+            <span class="drawer-title font-outfit">Navigation Menu</span>
+            <button class="drawer-close" id="mobile-drawer-close"><i class="fas fa-times"></i></button>
+        </div>
+        <nav class="mobile-nav-links">
+            <a href="#home" class="mobile-nav-link active">Home</a>
+            <a href="#menu" class="mobile-nav-link">Menu</a>
+            <a href="#deals" class="mobile-nav-link">Deals</a>
+            <a href="#about" class="mobile-nav-link">About Us</a>
+            <a href="#contact" class="mobile-nav-link">Contact</a>
+        </nav>
+        <div class="drawer-footer">
+            <p><i class="fas fa-phone accent-red"></i> 0300-4567890</p>
+            <p><i class="fas fa-map-marker-alt accent-red"></i> Lahore Road, More Khunda</p>
+        </div>
+    </div>
+
+    <!-- MAIN VIEW CONTAINER -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="section hero-section">
+            <div class="hero-glow"></div>
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <span class="hero-tagline font-outfit">CRISP. SPICY. LUXURIOUS.</span>
+                    <h1 class="hero-title font-outfit">Taste the <span class="accent-red pop-animation">Pop</span> of Flavors!</h1>
+                    <p class="hero-description">Experience the ultimate fast-food fusion. From our loaded classic tikka pizzas to double-patty smash burgers and signature shakes, every bite is crafted to perfection in More Khunda.</p>
+                    <div class="hero-actions">
+                        <a href="#menu" class="btn btn-primary">Order Online <i class="fas fa-arrow-right"></i></a>
+                        <a href="#deals" class="btn btn-secondary">View Our Deals <i class="fas fa-fire"></i></a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-num font-outfit">100%</span>
+                            <span class="stat-label">Fresh Ingredients</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num font-outfit">4.9★</span>
+                            <span class="stat-label">Customer Rating</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num font-outfit">20 Min</span>
+                            <span class="stat-label">Fast Delivery</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="visual-bg-glow"></div>
+                    <div class="hero-image-wrapper">
+                        <img src="assets/pizza.jpg" alt="Special Pizza Pop Tikka" id="hero-rotating-img" class="hero-main-image">
+                    </div>
+                    <!-- Mini Floating Cards -->
+                    <div class="floating-card floating-card-1">
+                        <div class="floating-icon"><i class="fas fa-pizza-slice"></i></div>
+                        <div>
+                            <p class="float-title">Hot & Spicy</p>
+                            <p class="float-subtitle">Tikka Special</p>
+                        </div>
+                    </div>
+                    <div class="floating-card floating-card-2">
+                        <div class="floating-icon"><i class="fas fa-hamburger"></i></div>
+                        <div>
+                            <p class="float-title">Super Crispy</p>
+                            <p class="float-subtitle">Zinger Jumbo</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Feature highlights -->
+            <div class="features-bar">
+                <div class="container features-container">
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-shipping-fast"></i></div>
+                        <div class="feature-info">
+                            <h3>Home Delivery</h3>
+                            <p>Fast delivery to your doorstep</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-utensils"></i></div>
+                        <div class="feature-info">
+                            <h3>Hygienic Kitchen</h3>
+                            <p>Prepared under strict hygiene rules</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-heart"></i></div>
+                        <div class="feature-info">
+                            <h3>Original Taste</h3>
+                            <p>Signature spices & crusts</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section id="menu" class="section menu-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag accent-red font-outfit">OUR CRAFTED MENU</span>
+                    <h2 class="section-title font-outfit">Explore Our Delicious Items</h2>
+                    <p class="section-subtitle">Choose from our freshly prepared categories, customize sizes, select premium crusts or add-ons, and add to your cart instantly.</p>
+                </div>
+
+                <!-- Menu Tabs -->
+                <div class="menu-tabs-wrapper">
+                    <div class="menu-tabs" id="menu-tabs">
+                        <button class="menu-tab-btn active" data-category="pizza"><i class="fas fa-pizza-slice"></i> Pizzas</button>
+                        <button class="menu-tab-btn" data-category="burgers"><i class="fas fa-hamburger"></i> Burgers & Wraps</button>
+                        <button class="menu-tab-btn" data-category="pasta"><i class="fas fa-bowl-food"></i> Pastas & Sandwiches</button>
+                        <button class="menu-tab-btn" data-category="sides"><i class="fas fa-drumstick-bite"></i> Sides & Fries</button>
+                        <button class="menu-tab-btn" data-category="drinks"><i class="fas fa-glass-water"></i> Drinks & Shakes</button>
+                    </div>
+                </div>
+
+                <!-- Menu Items Grid -->
+                <div class="menu-grid" id="menu-items-grid">
+                    <!-- Items populated dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Deals Section -->
+        <section id="deals" class="section deals-section">
+            <div class="deals-glow-left"></div>
+            <div class="deals-glow-right"></div>
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag accent-red font-outfit">BIG SAVINGS</span>
+                    <h2 class="section-title font-outfit">Pop's Exclusive Deals</h2>
+                    <p class="section-subtitle">Unbeatable combos crafted to double the taste and minimize the price. Available for delivery and takeaway daily.</p>
+                </div>
+
+                <div class="deals-grid">
+                    <!-- Pop Deal 1 -->
+                    <div class="deal-card card-glass">
+                        <div class="deal-badge font-outfit">POPULAR</div>
+                        <div class="deal-icon-bg"><i class="fas fa-box-open"></i></div>
+                        <h3 class="deal-title font-outfit">POP DEAL 1</h3>
+                        <p class="deal-description">1 Small Pizza + 1 Regular Soft Drink</p>
+                        <div class="deal-price-wrapper">
+                            <span class="deal-currency">PKR</span>
+                            <span class="deal-price font-outfit">650</span>
+                        </div>
+                        <!-- Pizza Selection (Hidden state helper) -->
+                        <div class="deal-customizer">
+                            <label for="deal1-pizza">Choose Pizza Flavor:</label>
+                            <select id="deal1-pizza" class="deal-select">
+                                <option value="Chicken Tikka">Chicken Tikka Pizza</option>
+                                <option value="Chicken Fajita">Chicken Fajita Pizza</option>
+                                <option value="Seekh Kabab">Seekh Kabab Pizza</option>
+                                <option value="Mexican Supreme">Mexican Supreme Pizza</option>
+                                <option value="Vegetarian">Vegetarian Pizza</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary claim-deal-btn" data-deal-id="deal1">Add Deal to Cart <i class="fas fa-cart-plus"></i></button>
+                    </div>
+
+                    <!-- Pop Deal 2 -->
+                    <div class="deal-card card-glass">
+                        <div class="deal-badge font-outfit">NEW LAUNCH</div>
+                        <div class="deal-icon-bg"><i class="fas fa-boxes-stacked"></i></div>
+                        <h3 class="deal-title font-outfit">POP DEAL 2</h3>
+                        <p class="deal-description">1 Medium Pizza + 2 Regular Soft Drinks</p>
+                        <div class="deal-price-wrapper">
+                            <span class="deal-currency">PKR</span>
+                            <span class="deal-price font-outfit">1150</span>
+                        </div>
+                        <div class="deal-customizer">
+                            <label for="deal2-pizza">Choose Pizza Flavor:</label>
+                            <select id="deal2-pizza" class="deal-select">
+                                <option value="Chicken Tikka">Chicken Tikka Pizza</option>
+                                <option value="Chicken Fajita">Chicken Fajita Pizza</option>
+                                <option value="Seekh Kabab">Seekh Kabab Pizza</option>
+                                <option value="Mexican Supreme">Mexican Supreme Pizza</option>
+                                <option value="Vegetarian">Vegetarian Pizza</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary claim-deal-btn" data-deal-id="deal2">Add Deal to Cart <i class="fas fa-cart-plus"></i></button>
+                    </div>
+
+                    <!-- Pop Deal 3 -->
+                    <div class="deal-card card-glass">
+                        <div class="deal-badge font-outfit">FAMILY SIZE</div>
+                        <div class="deal-icon-bg"><i class="fas fa-cubes"></i></div>
+                        <h3 class="deal-title font-outfit">POP DEAL 3</h3>
+                        <p class="deal-description">1 Large Pizza + 1 Litre Soft Drink</p>
+                        <div class="deal-price-wrapper">
+                            <span class="deal-currency">PKR</span>
+                            <span class="deal-price font-outfit">1550</span>
+                        </div>
+                        <div class="deal-customizer">
+                            <label for="deal3-pizza">Choose Pizza Flavor:</label>
+                            <select id="deal3-pizza" class="deal-select">
+                                <option value="Chicken Tikka">Chicken Tikka Pizza</option>
+                                <option value="Chicken Fajita">Chicken Fajita Pizza</option>
+                                <option value="Seekh Kabab">Seekh Kabab Pizza</option>
+                                <option value="Mexican Supreme">Mexican Supreme Pizza</option>
+                                <option value="Vegetarian">Vegetarian Pizza</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary claim-deal-btn" data-deal-id="deal3">Add Deal to Cart <i class="fas fa-cart-plus"></i></button>
+                    </div>
+
+                    <!-- Zinger Jumbo Combo -->
+                    <div class="deal-card card-glass highlighted-deal">
+                        <div class="deal-badge font-outfit accent-badge">BEST VALUE</div>
+                        <div class="deal-icon-bg red-glow"><i class="fas fa-hamburger"></i></div>
+                        <h3 class="deal-title font-outfit">ZINGER JUMBO COMBO</h3>
+                        <p class="deal-description">2 Zinger Burgers + Full Fries + 1 Litre Soft Drink</p>
+                        <div class="deal-price-wrapper">
+                            <span class="deal-currency">PKR</span>
+                            <span class="deal-price font-outfit">1100</span>
+                        </div>
+                        <div class="deal-customizer" style="opacity: 0.5; pointer-events: none;">
+                            <label>No flavor customization needed</label>
+                            <select class="deal-select"><option>Default Flavors</option></select>
+                        </div>
+                        <button class="btn btn-primary claim-deal-btn" data-deal-id="zinger_jumbo">Add Combo to Cart <i class="fas fa-cart-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="section about-section">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-visual">
+                        <div class="about-img-box">
+                            <img src="assets/burger.jpg" alt="Premium Zinger Burger" class="about-img">
+                            <div class="about-badge font-outfit">
+                                <span class="badge-big">PP</span>
+                                <span class="badge-small">Quality First</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-content">
+                        <span class="section-tag accent-red font-outfit">OUR STORY</span>
+                        <h2 class="about-title font-outfit">Quality and Taste are Our Priority</h2>
+                        <p class="about-text">Located in the heart of <strong>More Khunda, Punjab</strong>, Pizza Pop is dedicated to rewriting the fast-food experience. We use premium, locally-sourced fresh chickens, pure cheese blends, and our signature secret sauces to craft items that pop with flavor in every single bite.</p>
+                        <p class="about-text">Whether you are dining in, taking away, or ordering delivery to your home in More Khunda and nearby locales, our kitchen maintains the highest standards of hygiene and speed. Our opening hours span from 12:00 PM until 12:00 AM daily, ready to curb your cravings.</p>
+                        
+                        <div class="about-highlights">
+                            <div class="highlight-box">
+                                <i class="fas fa-pizza-slice highlight-icon"></i>
+                                <div>
+                                    <h4>Custom Pizza Crusts</h4>
+                                    <p>Try our Kabab Stuffur or Crown Crust styles for an absolute flavor upgrade.</p>
+                                </div>
+                            </div>
+                            <div class="highlight-box">
+                                <i class="fas fa-motorcycle highlight-icon"></i>
+                                <div>
+                                    <h4>Express Home Delivery</h4>
+                                    <p>Hot, fresh, and crisp meals dispatched within minutes across More Khunda.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section contact-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag accent-red font-outfit">GET IN TOUCH</span>
+                    <h2 class="section-title font-outfit">Visit Us or Order Directly</h2>
+                    <p class="section-subtitle">Have questions or want to place custom group/party orders? Send us a message, call our branch, or check out our location below.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <!-- Contact Cards / Info -->
+                    <div class="contact-info">
+                        <div class="info-card card-glass">
+                            <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+                            <div class="info-details">
+                                <h3>Direct Call Support</h3>
+                                <p class="contact-num">0300-4567890</p>
+                                <p class="contact-num">0311-1234567</p>
+                                <p class="contact-num secondary-nums">0308-5751000 / 0317-4543571</p>
+                            </div>
+                        </div>
+
+                        <div class="info-card card-glass">
+                            <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div class="info-details">
+                                <h3>Branch Location</h3>
+                                <p>Lahore Road, Near Usman Hospital, More Khunda, Nankana Sahib, Punjab, Pakistan.</p>
+                            </div>
+                        </div>
+
+                        <div class="info-card card-glass">
+                            <div class="info-icon"><i class="fas fa-clock"></i></div>
+                            <div class="info-details">
+                                <h3>Operational Hours</h3>
+                                <p>12:00 PM to 12:00 AM</p>
+                                <p class="subtext">Open Daily (Monday - Sunday)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Direct Message Form -->
+                    <div class="contact-form-container card-glass">
+                        <h3 class="form-title font-outfit">Send Us a Direct Message</h3>
+                        <form id="contact-form" class="contact-form">
+                            <div class="form-group">
+                                <label for="contact-name">Your Name</label>
+                                <input type="text" id="contact-name" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-phone">Phone Number</label>
+                                <input type="tel" id="contact-phone" placeholder="e.g. 03001234567" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-message">Message</label>
+                                <textarea id="contact-message" rows="4" placeholder="How can we help you today?" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-full">Send Message <i class="fas fa-paper-plane"></i></button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Interactive Map Section -->
+                <div class="map-section">
+                    <h3 class="map-title font-outfit"><i class="fas fa-compass accent-red"></i> Interactive Branch Locator</h3>
+                    <p class="map-desc">Find us on Lahore Road next to Usman Hospital in More Khunda.</p>
+                    <div id="map" class="map-container card-glass">
+                        <!-- Leaflet map container -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- SHOPPING CART DRAWER (SIDEBAR) -->
+    <div class="cart-backdrop" id="cart-backdrop"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <span class="cart-title font-outfit"><i class="fas fa-shopping-basket accent-red"></i> Your Order Basket</span>
+            <button class="cart-close" id="cart-close" aria-label="Close Cart"><i class="fas fa-times"></i></button>
+        </div>
+
+        <div class="cart-body" id="cart-items-container">
+            <!-- Dynamically populated cart items -->
+            <div class="empty-cart-message">
+                <i class="fas fa-shopping-basket"></i>
+                <p>Your basket is currently empty.</p>
+                <a href="#menu" class="btn btn-primary" id="start-shopping-btn">Start Ordering</a>
+            </div>
+        </div>
+
+        <div class="cart-summary" id="cart-summary-section">
+            <div class="delivery-toggle-container">
+                <span class="toggle-label">Select Order Type:</span>
+                <div class="delivery-toggle">
+                    <button class="toggle-btn active" id="toggle-delivery" data-type="delivery"><i class="fas fa-motorcycle"></i> Home Delivery</button>
+                    <button class="toggle-btn" id="toggle-takeaway" data-type="takeaway"><i class="fas fa-person-walking"></i> Takeaway</button>
+                </div>
+            </div>
+
+            <div class="summary-details">
+                <div class="summary-line">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">Rs. 0</span>
+                </div>
+                <div class="summary-line">
+                    <span>Delivery Charge <i class="fas fa-info-circle info-icon" title="Delivery charge is Rs. 150. Free for orders of Rs. 500 or more."></i></span>
+                    <span id="cart-delivery-fee">Rs. 150</span>
+                </div>
+                <div class="summary-line grand-total">
+                    <span>Grand Total</span>
+                    <span id="cart-total" class="font-outfit">Rs. 0</span>
+                </div>
+            </div>
+
+            <button class="btn btn-primary w-full checkout-btn" id="checkout-trigger-btn">Proceed to Checkout <i class="fas fa-credit-card"></i></button>
+        </div>
+    </div>
+
+    <!-- CHECKOUT MODAL WINDOW -->
+    <div class="checkout-modal" id="checkout-modal">
+        <div class="checkout-content card-glass">
+            <button class="checkout-close" id="checkout-close" aria-label="Close Checkout"><i class="fas fa-times"></i></button>
+            
+            <div class="checkout-grid">
+                <!-- Left: Form -->
+                <div class="checkout-form-side">
+                    <h2 class="checkout-header font-outfit"><i class="fas fa-file-invoice-dollar accent-red"></i> Checkout Information</h2>
+                    <p class="checkout-sub">Provide your details to confirm the Cash on Delivery order.</p>
+                    
+                    <form id="order-form" class="order-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cust-name">Full Name <span class="required">*</span></label>
+                                <input type="text" id="cust-name" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cust-phone">Phone Number <span class="required">*</span></label>
+                                <input type="tel" id="cust-phone" placeholder="e.g. 03001234567" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cust-delivery-type">Order Type</label>
+                            <input type="text" id="cust-delivery-type" readonly class="readonly-input">
+                        </div>
+
+                        <div class="form-group" id="address-group">
+                            <label for="cust-address">Delivery Address in More Khunda <span class="required">*</span></label>
+                            <textarea id="cust-address" rows="3" placeholder="Provide complete street, landmark, and house details next to landmarks (e.g., Near Usman Hospital, Lahore Road)" required></textarea>
+                            <span class="field-hint">We currently only deliver within More Khunda boundary.</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cust-notes">Special Instructions (Optional)</label>
+                            <input type="text" id="cust-notes" placeholder="e.g., Make it extra spicy, bring change of Rs. 1000">
+                        </div>
+
+                        <div class="payment-method-badge">
+                            <i class="fas fa-money-bill-wave"></i> Payment Method: <strong>Cash on Delivery (COD)</strong>
+                        </div>
+
+                        <div class="checkout-actions">
+                            <button type="button" class="btn btn-secondary" id="checkout-back-btn">Back to Basket</button>
+                            <button type="submit" class="btn btn-primary" id="place-order-btn">Confirm Order (COD) <i class="fas fa-check-circle"></i></button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Right: Summary receipt -->
+                <div class="checkout-receipt-side">
+                    <h3 class="receipt-title font-outfit">Your Order Invoice</h3>
+                    <div class="receipt-box" id="receipt-items-summary">
+                        <!-- Dynamically filled by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ORDER SUCCESS MODAL -->
+    <div class="success-overlay" id="success-overlay">
+        <div class="success-card card-glass">
+            <div class="success-icon-wrapper">
+                <i class="fas fa-check-double success-checkmark"></i>
+            </div>
+            <h2 class="success-title font-outfit">Order Placed Successfully!</h2>
+            <p class="success-desc">Thank you! Your order has been registered in our system. Our representative will call you shortly on your phone to confirm details.</p>
+            
+            <div class="success-details-receipt" id="success-receipt-details">
+                <!-- Success Receipt Details filled by JS -->
+            </div>
+
+            <div class="success-actions">
+                <button class="btn btn-primary" id="success-whatsapp-btn"><i class="fab fa-whatsapp"></i> Send Receipt via WhatsApp</button>
+                <button class="btn btn-secondary" id="success-close-btn">Done & Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FLOATING QUICK CONTACT BUTTONS -->
+    <div class="floating-actions">
+        <a href="https://wa.me/923004567890" target="_blank" class="float-btn float-whatsapp" aria-label="Order via WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+            <span class="float-tooltip">Quick WhatsApp Order</span>
+        </a>
+        <a href="tel:03004567890" class="float-btn float-phone" aria-label="Call Pizza Pop">
+            <i class="fas fa-phone-alt"></i>
+            <span class="float-tooltip">Call Us Directly</span>
+        </a>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-column brand-col">
+                <a href="#home" class="logo">
+                    <div class="logo-icon">
+                        <span class="logo-p font-outfit">P</span>
+                        <span class="logo-p font-outfit red-dot">P</span>
+                    </div>
+                    <span class="brand-title font-outfit">PIZZA <span class="accent-red">POP</span></span>
+                </a>
+                <p class="footer-about-text">Delivering luxury fast-food experiences to the tables of More Khunda. We emphasize premium ingredients, original Pakistani flavors, and lightning-fast logistics.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-column links-col">
+                <h3 class="footer-title font-outfit">Quick Navigation</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#menu">Our Menu</a></li>
+                    <li><a href="#deals">Pop Deals</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact Locator</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column contact-col">
+                <h3 class="footer-title font-outfit">Support & Inquiry</h3>
+                <ul class="footer-contact-info">
+                    <li><i class="fas fa-phone accent-red"></i> 0300-4567890 / 0311-1234567</li>
+                    <li><i class="fas fa-phone-volume accent-red"></i> 0308-5751000 / 0317-4543571</li>
+                    <li><i class="fas fa-envelope accent-red"></i> info@pizzapop.pk</li>
+                    <li><i class="fas fa-map-marker-alt accent-red"></i> Lahore Road, Near Usman Hospital, More Khunda, Punjab, Pakistan.</li>
+                </ul>
+            </div>
+
+            <div class="footer-column hours-col">
+                <h3 class="footer-title font-outfit">Operational Hours</h3>
+                <p class="footer-hours-txt"><i class="far fa-clock accent-red"></i> 12:00 PM to 12:00 AM</p>
+                <p class="footer-sub-txt">Open Daily (Including National Holidays)</p>
+                <div class="payment-partners">
+                    <span class="payment-title">Accepting:</span>
+                    <div class="payment-icons">
+                        <span class="payment-badge">Cash on Delivery</span>
+                        <span class="payment-badge">EasyPaisa / JazzCash</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container footer-bottom-container">
+                <p>&copy; 2026 Pizza Pop More Khunda. All Rights Reserved. Designed to Perfection.</p>
+                <p>Designed by <a href="#" class="designer-link">Antigravity</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Leaflet JS Map dependency -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- Custom Application Javascript -->
+    <script src="app.js"></script>
+</body>
+</html>
