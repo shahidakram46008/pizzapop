@@ -4,23 +4,28 @@
 
 /* --- Root Variables (Design Tokens) --- */
 :root {
-    --bg-obsidian-deep: #0a0a0a;
-    --bg-obsidian-card: #121212;
-    --bg-obsidian-light: #1c1c1c;
-    --accent-crimson: #D32F2F;
-    --accent-crimson-hover: #b71c1c;
-    --accent-crimson-glow: rgba(211, 47, 47, 0.4);
-    --text-alabaster: #F5F5F5;
-    --text-white: #ffffff;
-    --text-muted: #aaaaaa;
-    --border-glass: rgba(255, 255, 255, 0.08);
-    --bg-glass: rgba(18, 18, 18, 0.75);
-    --bg-glass-heavy: rgba(10, 10, 10, 0.9);
+    /* Domino's Color Theme (Light/Clean Style with Navy & Crimson) */
+    --bg-obsidian-deep: #f8fafc; /* Light gray page background */
+    --bg-obsidian-card: #ffffff; /* White card background */
+    --bg-obsidian-light: #f1f5f9; /* Light slate section background */
+    --accent-crimson: #e31837; /* Domino's Red */
+    --accent-crimson-hover: #c4122d; /* Darker Domino's Red */
+    --accent-crimson-glow: rgba(227, 24, 55, 0.2);
+    --accent-blue: #006491; /* Domino's Blue */
+    --accent-blue-hover: #005075; /* Darker Domino's Blue */
+    --accent-blue-glow: rgba(0, 100, 145, 0.3);
+    --text-alabaster: #0f172a; /* Dark slate text */
+    --text-white: #ffffff; /* White text for dark navbar & footer */
+    --text-muted: #64748b; /* Slate gray for secondary text */
+    --border-glass: #e2e8f0; /* Light gray borders */
+    --bg-glass: rgba(255, 255, 255, 0.9); /* Solid white/semi-trans background */
+    --bg-glass-heavy: #ffffff; /* Solid white background */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     --font-heading: 'Outfit', sans-serif;
     --font-body: 'Poppins', sans-serif;
-    --shadow-premium: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-    --shadow-red: 0 0 20px rgba(211, 47, 47, 0.25);
+    --shadow-premium: 0 4px 20px rgba(15, 23, 42, 0.06); /* Soft shadow for cards */
+    --shadow-red: 0 4px 14px rgba(227, 24, 55, 0.3); /* Button shadows */
+    --shadow-blue: 0 4px 14px rgba(0, 100, 145, 0.3);
     --max-width: 1200px;
 }
 
@@ -160,13 +165,14 @@ img {
 
 .btn-secondary {
     background-color: transparent;
-    color: var(--text-white);
-    border: 1px solid var(--border-glass);
+    color: var(--text-alabaster);
+    border: 1px solid var(--accent-blue);
 }
 
 .btn-secondary:hover {
-    background-color: rgba(255, 255, 255, 0.05);
-    border-color: var(--accent-crimson);
+    background-color: rgba(0, 100, 145, 0.05);
+    border-color: var(--accent-blue-hover);
+    color: var(--accent-blue);
     transform: translateY(-2px);
 }
 
@@ -225,19 +231,17 @@ img {
     width: 100%;
     height: 80px;
     z-index: 1000;
-    background: var(--bg-glass);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border-glass);
+    background: #0A2240; /* Navy Blue background */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     transition: var(--transition-smooth);
     display: flex;
     align-items: center;
 }
 
 .navbar.scrolled {
-    background: var(--bg-obsidian-deep);
+    background: #001c38; /* Darker Navy Blue */
     height: 70px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
 }
 
 .nav-container {
@@ -254,18 +258,19 @@ img {
     display: flex;
     align-items: center;
     gap: 12px;
+    color: var(--text-white);
 }
 
 .logo-icon {
     width: 42px;
     height: 42px;
-    background-color: var(--accent-crimson);
+    background-color: var(--accent-blue);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
-    box-shadow: var(--shadow-red);
+    box-shadow: var(--shadow-blue);
 }
 
 .logo-p {
@@ -277,7 +282,7 @@ img {
 
 .logo-p.red-dot {
     position: absolute;
-    color: var(--bg-obsidian-deep);
+    color: var(--accent-crimson);
     font-size: 1rem;
     bottom: 5px;
     right: 5px;
@@ -294,11 +299,12 @@ img {
     font-weight: 800;
     line-height: 1;
     letter-spacing: 0.5px;
+    color: var(--text-white);
 }
 
 .brand-subtitle {
     font-size: 0.65rem;
-    color: var(--text-muted);
+    color: rgba(255, 255, 255, 0.7);
     letter-spacing: 2.5px;
     font-weight: 600;
     margin-top: 3px;
@@ -314,7 +320,7 @@ img {
 .nav-link {
     font-size: 0.9rem;
     font-weight: 500;
-    color: var(--text-muted);
+    color: rgba(255, 255, 255, 0.7);
     padding: 8px 0;
     position: relative;
 }
@@ -343,6 +349,7 @@ img {
     display: flex;
     align-items: center;
     gap: 20px;
+    color: var(--text-white);
 }
 
 /* Expandable Search */
@@ -357,9 +364,10 @@ img {
     opacity: 0;
     padding: 8px 0;
     transition: var(--transition-smooth);
-    border-bottom: 1px solid var(--border-glass);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
     font-size: 0.85rem;
     pointer-events: none;
+    color: var(--text-white);
 }
 
 #menu-search-input:focus {
@@ -419,6 +427,7 @@ img {
     font-size: 1.3rem;
     cursor: pointer;
     padding: 8px;
+    color: var(--text-white);
 }
 
 /* Mobile Drawer */
@@ -429,9 +438,7 @@ img {
     width: 300px;
     height: 100%;
     z-index: 1002;
-    background: var(--bg-glass-heavy);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    background: var(--bg-obsidian-card);
     border-left: 1px solid var(--border-glass);
     padding: 30px;
     display: flex;
@@ -456,11 +463,13 @@ img {
 .drawer-title {
     font-size: 1.2rem;
     font-weight: 600;
+    color: var(--text-alabaster);
 }
 
 .drawer-close {
     font-size: 1.2rem;
     cursor: pointer;
+    color: var(--text-alabaster);
 }
 
 .mobile-nav-links {
@@ -477,7 +486,7 @@ img {
 }
 
 .mobile-nav-link:hover, .mobile-nav-link.active {
-    color: var(--text-white);
+    color: var(--accent-blue);
     padding-left: 8px;
     border-left: 3px solid var(--accent-crimson);
 }
@@ -645,7 +654,7 @@ img {
 .floating-card {
     position: absolute;
     z-index: 2;
-    background: rgba(18, 18, 18, 0.85);
+    background: rgba(255, 255, 255, 0.9);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border: 1px solid var(--border-glass);
@@ -684,7 +693,7 @@ img {
 .float-title {
     font-size: 0.8rem;
     font-weight: 700;
-    color: var(--text-white);
+    color: var(--text-alabaster);
 }
 
 .float-subtitle {
@@ -783,9 +792,9 @@ img {
 }
 
 .menu-tab-btn.active {
-    background-color: var(--accent-crimson);
+    background-color: var(--accent-blue);
     color: var(--text-white);
-    box-shadow: 0 4px 15px rgba(211, 47, 47, 0.4);
+    box-shadow: 0 4px 15px var(--accent-blue-glow);
 }
 
 .menu-grid {
@@ -810,8 +819,8 @@ img {
 
 .food-card:hover {
     transform: translateY(-8px);
-    border-color: var(--accent-crimson);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(211, 47, 47, 0.15);
+    border-color: var(--accent-blue);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08), 0 0 15px var(--accent-blue-glow);
 }
 
 .food-badge {
@@ -1126,9 +1135,9 @@ img {
 
 /* Special Deal Highlight */
 .highlighted-deal {
-    border: 1px solid rgba(211, 47, 47, 0.4);
-    background: radial-gradient(circle at top right, rgba(211, 47, 47, 0.15) 0%, rgba(18,18,18,0.9) 60%);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(211, 47, 47, 0.15);
+    border: 1.5px solid rgba(227, 24, 55, 0.4);
+    background: radial-gradient(circle at top right, rgba(227, 24, 55, 0.05) 0%, #ffffff 70%);
+    box-shadow: 0 15px 35px rgba(15, 23, 42, 0.06), 0 0 20px rgba(227, 24, 55, 0.08);
 }
 
 .highlighted-deal:hover {
@@ -1408,11 +1417,11 @@ img {
 
 /* Leaflet Map Dark filter trick to match the Obsidian theme */
 .leaflet-container {
-    background-color: var(--bg-obsidian-deep) !important;
+    background-color: #f1f5f9 !important;
 }
 
 .leaflet-tile-container img {
-    filter: invert(100%) hue-rotate(180deg) brightness(85%) contrast(90%);
+    filter: none;
 }
 
 .leaflet-popup-content-wrapper, .leaflet-popup-tip {
@@ -1454,7 +1463,7 @@ img {
     z-index: 2001;
     background-color: var(--bg-obsidian-card);
     border-left: 1px solid var(--border-glass);
-    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+    box-shadow: -10px 0 30px rgba(15, 23, 42, 0.06);
     display: flex;
     flex-direction: column;
     transition: right 0.4s cubic-bezier(0.77, 0.2, 0.05, 1);
@@ -1538,7 +1547,7 @@ img {
 .cart-item-name {
     font-size: 0.9rem;
     font-weight: 600;
-    color: var(--text-white);
+    color: var(--text-alabaster);
     margin-bottom: 2px;
 }
 
@@ -1572,8 +1581,8 @@ img {
 }
 
 .qty-btn:hover {
-    background-color: rgba(255, 255, 255, 0.05);
-    color: var(--accent-crimson);
+    background-color: rgba(0, 100, 145, 0.05);
+    color: var(--accent-blue);
 }
 
 .qty-num {
@@ -1585,7 +1594,7 @@ img {
 .cart-item-price {
     font-size: 0.85rem;
     font-weight: 700;
-    color: var(--text-white);
+    color: var(--accent-crimson);
 }
 
 .cart-item-remove {
@@ -1676,7 +1685,7 @@ img {
     padding-top: 12px;
     font-size: 1.15rem;
     font-weight: 700;
-    color: var(--text-white);
+    color: var(--text-alabaster);
 }
 
 .checkout-btn {
@@ -1890,7 +1899,7 @@ img {
     width: 100%;
     height: 100%;
     z-index: 2200;
-    background-color: rgba(10, 10, 10, 0.95);
+    background-color: rgba(15, 23, 42, 0.85);
     display: none;
     align-items: center;
     justify-content: center;
@@ -1902,6 +1911,8 @@ img {
 }
 
 .success-card {
+    background-color: var(--bg-obsidian-card);
+    border: 1px solid var(--border-glass);
     width: 100%;
     max-width: 550px;
     border-radius: 20px;
@@ -2063,9 +2074,10 @@ img {
    ========================================================================== */
 
 .footer {
-    background-color: var(--bg-obsidian-deep);
-    border-top: 1px solid var(--border-glass);
+    background-color: #0A2240; /* Navy Blue background */
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
     padding: 80px 0 0;
+    color: rgba(255, 255, 255, 0.7);
 }
 
 .footer-container {
@@ -2100,7 +2112,7 @@ img {
 }
 
 .footer-about-text {
-    color: var(--text-muted);
+    color: rgba(255, 255, 255, 0.6);
     font-size: 0.85rem;
     line-height: 1.7;
     margin-bottom: 25px;
@@ -2116,9 +2128,9 @@ img {
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background-color: var(--bg-obsidian-light);
-    border: 1px solid var(--border-glass);
-    color: var(--text-alabaster);
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.8);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2140,7 +2152,7 @@ img {
 }
 
 .footer-links a {
-    color: var(--text-muted);
+    color: rgba(255, 255, 255, 0.6);
     font-size: 0.85rem;
     display: inline-block;
     transition: var(--transition-smooth);
@@ -2159,7 +2171,7 @@ img {
 
 .footer-contact-info li {
     font-size: 0.85rem;
-    color: var(--text-muted);
+    color: rgba(255, 255, 255, 0.6);
     display: flex;
     align-items: flex-start;
     gap: 12px;
@@ -2179,18 +2191,18 @@ img {
 
 .footer-sub-txt {
     font-size: 0.75rem;
-    color: var(--text-muted);
+    color: rgba(255, 255, 255, 0.5);
     margin-bottom: 25px;
 }
 
 .payment-partners {
-    border-top: 1px solid var(--border-glass);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
     padding-top: 20px;
 }
 
 .payment-title {
     font-size: 0.75rem;
-    color: var(--text-muted);
+    color: rgba(255, 255, 255, 0.6);
     text-transform: uppercase;
     display: block;
     margin-bottom: 10px;
@@ -2205,20 +2217,20 @@ img {
 
 .payment-badge {
     font-size: 0.7rem;
-    background-color: var(--bg-obsidian-light);
-    border: 1px solid var(--border-glass);
-    color: var(--text-alabaster);
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.8);
     padding: 4px 10px;
     border-radius: 4px;
     font-weight: 500;
 }
 
 .footer-bottom {
-    background-color: var(--bg-obsidian-deep);
-    border-top: 1px solid var(--border-glass);
+    background-color: #001c38;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
     padding: 25px 0;
     font-size: 0.75rem;
-    color: var(--text-muted);
+    color: rgba(255, 255, 255, 0.5);
 }
 
 .footer-bottom-container {
